@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Timetable Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Nunito:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-background"></div>
+        <div class="login-container">
+            <div class="login-content">
+                <div class="logo-section">
+                    <div class="logo-icon">📚</div>
+                    <h1 class="app-title">Smart Timetable Generator</h1>
+                    <p class="app-subtitle">Intelligent scheduling for modern education</p>
+                </div>
+                
+                <div class="role-selection">
+                    <div class="role-card" data-role="student">
+                        <div class="role-icon">👨‍🎓</div>
+                        <h3>Student Portal</h3>
+                        <p>View your personalized schedule, request time swaps, and sync with your calendar</p>
+                        <div class="role-features">
+                            <span class="feature">📅 Schedule View</span>
+                            <span class="feature">🔄 Swap Requests</span>
+                            <span class="feature">📤 Export Options</span>
+                        </div>
+                    </div>
+                    
+                    <div class="role-card" data-role="faculty">
+                        <div class="role-icon">👩‍🏫</div>
+                        <h3>Faculty Dashboard</h3>
+                        <p>Manage your teaching schedule, set availability, and handle student requests</p>
+                        <div class="role-features">
+                            <span class="feature">⏰ Availability</span>
+                            <span class="feature">📋 Requests</span>
+                            <span class="feature">📈 Analytics</span>
+                        </div>
+                    </div>
+                    
+                    <div class="role-card" data-role="admin">
+                        <div class="role-icon">⚙️</div>
+                        <h3>Admin Console</h3>
+                        <p>Complete system management, optimization algorithms, and comprehensive analytics</p>
+                        <div class="role-features">
+                            <span class="feature">🧮 Optimization</span>
+                            <span class="feature">🗃️ Data Management</span>
+                            <span class="feature">📊 Reports</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="login-footer">
+                    <p>Powered by advanced AI algorithms for optimal scheduling</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="main-app hidden">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo-mini">📚</div>
+                <div class="header-title">
+                    <h2 id="appTitle">Smart Timetable</h2>
+                    <span id="userRole" class="role-badge">Student</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="themeToggle" class="icon-btn">🌙</button>
+                <div class="user-menu">
+                    <div class="user-avatar" id="userAvatar">👤</div>
+                    <span id="userName">User</span>
+                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <nav id="sidebar" class="sidebar">
+            <!-- Student Navigation -->
+            <div id="studentNav" class="nav-section hidden">
+                <div class="nav-title">Student Portal</div>
+                <button class="nav-item active" data-view="student-dashboard">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </button>
+                <button class="nav-item" data-view="student-calendar">
+                    <span class="nav-icon">📅</span>
+                    My Schedule
+                </button>
+                <button class="nav-item" data-view="student-courses">
+                    <span class="nav-icon">📚</span>
+                    Courses
+                </button>
+                <button class="nav-item" data-view="student-swaps">
+                    <span class="nav-icon">🔄</span>
+                    Swap Requests
+                </button>
+                <button class="nav-item" data-view="student-export">
+                    <span class="nav-icon">📤</span>
+                    Export & Sync
+                </button>
+            </div>
+
+            <!-- Faculty Navigation -->
+            <div id="facultyNav" class="nav-section hidden">
+                <div class="nav-title">Faculty Portal</div>
+                <button class="nav-item active" data-view="faculty-dashboard">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </button>
+                <button class="nav-item" data-view="faculty-schedule">
+                    <span class="nav-icon">📅</span>
+                    Teaching Schedule
+                </button>
+                <button class="nav-item" data-view="faculty-availability">
+                    <span class="nav-icon">⏰</span>
+                    Availability
+                </button>
+                <button class="nav-item" data-view="faculty-requests">
+                    <span class="nav-icon">📋</span>
+                    Requests
+                </button>
+                <button class="nav-item" data-view="faculty-analytics">
+                    <span class="nav-icon">📈</span>
+                    Analytics
+                </button>
+            </div>
+
+            <!-- Admin Navigation -->
+            <div id="adminNav" class="nav-section hidden">
+                <div class="nav-title">Admin Console</div>
+                <button class="nav-item active" data-view="admin-overview">
+                    <span class="nav-icon">🏠</span>
+                    Overview
+                </button>
+                <button class="nav-item" data-view="admin-data">
+                    <span class="nav-icon">🗃️</span>
+                    Data Management
+                </button>
+                <button class="nav-item" data-view="admin-optimizer">
+                    <span class="nav-icon">🧮</span>
+                    AI Optimizer
+                </button>
+                <button class="nav-item" data-view="admin-constraints">
+                    <span class="nav-icon">⚙️</span>
+                    Constraints
+                </button>
+                <button class="nav-item" data-view="admin-analytics">
+                    <span class="nav-icon">📊</span>
+                    Analytics
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <!-- Student Views -->
+            <section id="student-dashboard" class="view hidden">
+                <div class="view-header">
+                    <h1>Student Dashboard</h1>
+                    <div class="header-actions">
+                        <select class="modern-select">
+                            <option>This Week</option>
+                            <option>Next Week</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card quick-stats">
+                        <div class="card-header">
+                            <h3>Today's Schedule</h3>
+                            <span class="card-icon">📅</span>
+                        </div>
+                        <div class="card-content" id="todayClasses">
+                            <div class="class-item">
+                                <div class="class-time">09:00 - 10:30</div>
+                                <div class="class-name">Introduction to Programming</div>
+                                <div class="class-room">Computer Lab 1</div>
+                            </div>
+                            <div class="class-item">
+                                <div class="class-time">11:00 - 12:00</div>
+                                <div class="class-name">Calculus II</div>
+                                <div class="class-room">Mathematics Room</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Weekly Overview</h3>
+                            <span class="card-icon">📊</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="chart-container">
+                                <canvas id="studentWeekChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Upcoming Events</h3>
+                            <span class="card-icon">⏰</span>
+                        </div>
+                        <div class="card-content" id="upcomingEvents">
+                            <div class="event-item">
+                                <div class="event-title">Assignment Due: Data Structures</div>
+                                <div class="event-time">Tomorrow, 11:59 PM</div>
+                            </div>
+                            <div class="event-item">
+                                <div class="event-title">Midterm Exam: Calculus II</div>
+                                <div class="event-time">Friday, 2:00 PM</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Notifications</h3>
+                            <span class="card-icon">🔔</span>
+                        </div>
+                        <div class="card-content" id="notifications">
+                            <div class="notification-item success">
+                                <div class="notification-text">Schedule updated successfully</div>
+                                <div class="notification-time">2 hours ago</div>
+                            </div>
+                            <div class="notification-item info">
+                                <div class="notification-text">New timetable published</div>
+                                <div class="notification-time">1 day ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="student-calendar" class="view hidden">
+                <div class="view-header">
+                    <h1>My Schedule</h1>
+                    <div class="calendar-controls">
+                        <button class="icon-btn" id="prevWeek">‹</button>
+                        <span id="currentWeek">Week of Oct 6, 2025</span>
+                        <button class="icon-btn" id="nextWeek">›</button>
+                    </div>
+                </div>
+
+                <div class="calendar-container">
+                    <div id="weeklyCalendar" class="weekly-calendar"></div>
+                </div>
+            </section>
+
+            <section id="student-courses" class="view hidden">
+                <div class="view-header">
+                    <h1>My Courses</h1>
+                    <div class="search-container">
+                        <input type="text" class="search-input" placeholder="Search courses...">
+                    </div>
+                </div>
+
+                <div class="courses-grid" id="coursesGrid">
+                    <!-- Courses will be loaded here -->
+                </div>
+            </section>
+
+            <section id="student-swaps" class="view hidden">
+                <div class="view-header">
+                    <h1>Swap Requests</h1>
+                    <button class="primary-btn" id="createSwapBtn">
+                        <span>+ New Request</span>
+                    </button>
+                </div>
+
+                <div class="requests-container" id="swapRequestsList">
+                    <!-- Swap requests will be loaded here -->
+                </div>
+            </section>
+
+            <section id="student-export" class="view hidden">
+                <div class="view-header">
+                    <h1>Export & Sync</h1>
+                </div>
+
+                <div class="export-grid">
+                    <div class="export-card">
+                        <div class="export-icon">📱</div>
+                        <h3>Mobile Sync</h3>
+                        <p>Sync your schedule with your mobile calendar app</p>
+                        <button class="secondary-btn">Connect</button>
+                    </div>
+                    <div class="export-card">
+                        <div class="export-icon">🌐</div>
+                        <h3>Google Calendar</h3>
+                        <p>Import your timetable directly to Google Calendar</p>
+                        <button class="secondary-btn">Connect</button>
+                    </div>
+                    <div class="export-card">
+                        <div class="export-icon">📄</div>
+                        <h3>Export Options</h3>
+                        <p>Download your schedule in various formats</p>
+                        <div class="export-buttons">
+                            <button class="outline-btn">PDF</button>
+                            <button class="outline-btn">ICS</button>
+                            <button class="outline-btn">Print</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Faculty Views -->
+            <section id="faculty-dashboard" class="view hidden">
+                <div class="view-header">
+                    <h1>Faculty Dashboard</h1>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Today's Classes</h3>
+                            <span class="card-icon">🎓</span>
+                        </div>
+                        <div class="card-content" id="facultyTodayClasses">
+                            <!-- Faculty classes will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Teaching Load</h3>
+                            <span class="card-icon">📊</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="stats-row">
+                                <div class="stat-item">
+                                    <span class="stat-value">16</span>
+                                    <span class="stat-label">Hours/Week</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">3</span>
+                                    <span class="stat-label">Courses</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Room Assignments</h3>
+                            <span class="card-icon">🏫</span>
+                        </div>
+                        <div class="card-content" id="facultyRooms">
+                            <!-- Room assignments will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Pending Requests</h3>
+                            <span class="card-icon">⏳</span>
+                        </div>
+                        <div class="card-content" id="pendingRequests">
+                            <!-- Pending requests will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="faculty-schedule" class="view hidden">
+                <div class="view-header">
+                    <h1>Teaching Schedule</h1>
+                    <div class="calendar-controls">
+                        <button class="icon-btn">‹</button>
+                        <span>Week of Oct 6, 2025</span>
+                        <button class="icon-btn">›</button>
+                    </div>
+                </div>
+
+                <div class="calendar-container">
+                    <div id="facultyCalendar" class="weekly-calendar"></div>
+                </div>
+            </section>
+
+            <section id="faculty-availability" class="view hidden">
+                <div class="view-header">
+                    <h1>Set Availability</h1>
+                    <button class="primary-btn" id="saveAvailability">Save Changes</button>
+                </div>
+
+                <div class="availability-container">
+                    <div class="availability-card">
+                        <h3>Block Unavailable Times</h3>
+                        <div id="availabilityGrid" class="availability-grid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="faculty-requests" class="view hidden">
+                <div class="view-header">
+                    <h1>Manage Requests</h1>
+                </div>
+
+                <div class="requests-container" id="facultyRequestsList">
+                    <!-- Faculty requests will be loaded here -->
+                </div>
+            </section>
+
+            <section id="faculty-analytics" class="view hidden">
+                <div class="view-header">
+                    <h1>Teaching Analytics</h1>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Weekly Distribution</h3>
+                        <div class="chart-container">
+                            <canvas id="facultyLoadChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Views -->
+            <section id="admin-overview" class="view hidden">
+                <div class="view-header">
+                    <h1>System Overview</h1>
+                    <button class="primary-btn" id="runOptimization">🚀 Run Optimization</button>
+                </div>
+
+                <div class="admin-grid">
+                    <div class="admin-card system-status">
+                        <div class="card-header">
+                            <h3>System Status</h3>
+                            <span class="status-indicator active"></span>
+                        </div>
+                        <div class="card-content">
+                            <div class="status-item">
+                                <span class="status-label">Scheduling Engine</span>
+                                <span class="status-value active">Active</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Last Optimization</span>
+                                <span class="status-value">2 hours ago</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Success Rate</span>
+                                <span class="status-value">94.9%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="card-header">
+                            <h3>Resource Utilization</h3>
+                            <span class="card-icon">📊</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="chart-container">
+                                <canvas id="utilizationChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="card-header">
+                            <h3>Active Conflicts</h3>
+                            <span class="card-icon">⚠️</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="conflict-display">
+                                <div class="conflict-count">2</div>
+                                <div class="conflict-label">Conflicts Detected</div>
+                            </div>
+                            <button class="outline-btn small">Resolve</button>
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="card-header">
+                            <h3>Recent Activity</h3>
+                            <span class="card-icon">🕐</span>
+                        </div>
+                        <div class="card-content" id="recentActivity">
+                            <!-- Activity will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="admin-data" class="view hidden">
+                <div class="view-header">
+                    <h1>Data Management</h1>
+                    <div class="data-tabs">
+                        <button class="tab-btn active" data-tab="courses">Courses</button>
+                        <button class="tab-btn" data-tab="faculty">Faculty</button>
+                        <button class="tab-btn" data-tab="rooms">Rooms</button>
+                        <button class="tab-btn" data-tab="students">Students</button>
+                    </div>
+                </div>
+
+                <div class="data-content">
+                    <div id="coursesTab" class="tab-content active">
+                        <div class="data-actions">
+                            <button class="primary-btn">+ Add Course</button>
+                            <button class="secondary-btn">Import CSV</button>
+                        </div>
+                        <div class="data-table" id="coursesTable"></div>
+                    </div>
+                    
+                    <div id="facultyTab" class="tab-content">
+                        <div class="data-actions">
+                            <button class="primary-btn">+ Add Faculty</button>
+                            <button class="secondary-btn">Import CSV</button>
+                        </div>
+                        <div class="data-table" id="facultyTable"></div>
+                    </div>
+                    
+                    <div id="roomsTab" class="tab-content">
+                        <div class="data-actions">
+                            <button class="primary-btn">+ Add Room</button>
+                            <button class="secondary-btn">Import CSV</button>
+                        </div>
+                        <div class="data-table" id="roomsTable"></div>
+                    </div>
+                    
+                    <div id="studentsTab" class="tab-content">
+                        <div class="data-actions">
+                            <button class="primary-btn">+ Add Student</button>
+                            <button class="secondary-btn">Import CSV</button>
+                        </div>
+                        <div class="data-table" id="studentsTable"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="admin-optimizer" class="view hidden">
+                <div class="view-header">
+                    <h1>AI Optimizer</h1>
+                    <div class="optimizer-controls">
+                        <select class="modern-select">
+                            <option>Full Optimization</option>
+                            <option>Conflict Resolution</option>
+                            <option>Load Balancing</option>
+                        </select>
+                        <button class="primary-btn" id="runScheduler">🧠 Run AI</button>
+                    </div>
+                </div>
+
+                <div class="optimizer-content" id="optimizerResults">
+                    <!-- Optimizer results will be loaded here -->
+                </div>
+            </section>
+
+            <section id="admin-constraints" class="view hidden">
+                <div class="view-header">
+                    <h1>Constraint Rules</h1>
+                    <button class="primary-btn" id="addConstraint">+ Add Rule</button>
+                </div>
+
+                <div class="constraints-container" id="constraintsList">
+                    <!-- Constraints will be loaded here -->
+                </div>
+            </section>
+
+            <section id="admin-analytics" class="view hidden">
+                <div class="view-header">
+                    <h1>System Analytics</h1>
+                    <select class="modern-select">
+                        <option>Room Utilization</option>
+                        <option>Faculty Load</option>
+                        <option>Student Distribution</option>
+                    </select>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card full-width">
+                        <h3>Room Utilization Analysis</h3>
+                        <div class="chart-container large">
+                            <canvas id="roomUtilizationChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Swap Request Modal -->
+    <div id="swapModal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Request Time Swap</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Current Time Slot</label>
+                    <select id="currentSlot" class="modern-select">
+                        <option value="">Select current slot...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Time Slot</label>
+                    <select id="preferredSlot" class="modern-select">
+                        <option value="">Select preferred slot...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Reason for Request</label>
+                    <textarea id="swapReason" class="form-textarea" rows="3" placeholder="Please explain why you need this swap..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="secondary-btn" id="cancelSwap">Cancel</button>
+                <button class="primary-btn" id="submitSwap">Submit Request</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

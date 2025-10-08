@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test - Smart Timetable</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-section h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        button {
+            background: #2196f3;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        button:hover {
+            background: #1976d2;
+        }
+        .result {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+            overflow-x: auto;
+        }
+        .success {
+            color: #4caf50;
+        }
+        .error {
+            color: #f44336;
+        }
+        pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Smart Timetable API Test Suite</h1>
+    
+    <div class="test-section">
+        <h2>📊 System Status</h2>
+        <button onclick="testConnection()">Test Connection</button>
+        <button onclick="testAllEndpoints()">Test All Endpoints</button>
+        <div id="status-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>👥 Users API</h2>
+        <button onclick="testUsers()">Get All Users</button>
+        <button onclick="testFaculty()">Get Faculty</button>
+        <button onclick="testStudents()">Get Students</button>
+        <div id="users-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>📚 Courses API</h2>
+        <button onclick="testCourses()">Get All Courses</button>
+        <button onclick="testAddCourse()">Add Test Course</button>
+        <div id="courses-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🏫 Rooms API</h2>
+        <button onclick="testRooms()">Get All Rooms</button>
+        <div id="rooms-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>📅 Timetable API</h2>
+        <button onclick="testTimetable()">Get All Slots</button>
+        <button onclick="testStudentTimetable()">Get Student Schedule</button>
+        <div id="timetable-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🔄 Swap Requests API</h2>
+        <button onclick="testSwapRequests()">Get Swap Requests</button>
+        <button onclick="testCreateSwap()">Create Test Swap</button>
+        <div id="swap-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>📈 Analytics API</h2>
+        <button onclick="testRoomUtilization()">Room Utilization</button>
+        <button onclick="testFacultyWorkload()">Faculty Workload</button>
+        <button onclick="testOverview()">System Overview</button>
+        <button onclick="testConflicts()">Check Conflicts</button>
+        <div id="analytics-result" class="result"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000/api';
+
+        async function apiCall(endpoint, method = 'GET', body = null) {
+            try {
+                const options = {
+                    method,
+                    headers: { 'Content-Type': 'application/json' }
+                };
+                if (body) options.body = JSON.stringify(body);
+                
+                const response = await fetch(`${API_BASE}${endpoint}`, options);
+                const data = await response.json();
+                return { success: true, data, status: response.status };
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        function displayResult(elementId, result) {
+            const el = document.getElementById(elementId);
+            if (result.success) {
+                el.innerHTML = `<span class="success">✅ Success</span><pre>${JSON.stringify(result.data, null, 2)}</pre>`;
+            } else {
+                el.innerHTML = `<span class="error">❌ Error: ${result.error}</span>`;
+            }
+        }
+
+        async function testConnection() {
+            const result = await apiCall('/users');
+            displayResult('status-result', result);
+        }
+
+        async function testAllEndpoints() {
+            const el = document.getElementById('status-result');
+            el.innerHTML = '<span>Testing all endpoints...</span>';
+            
+            const tests = [
+                { name: 'Users', endpoint: '/users' },
+                { name: 'Courses', endpoint: '/courses' },
+                { name: 'Rooms', endpoint: '/rooms' },
+                { name: 'Timetable', endpoint: '/timetable' },
+                { name: 'Swap Requests', endpoint: '/swap-requests' },
+                { name: 'Constraints', endpoint: '/constraints' },
+                { name: 'Room Utilization', endpoint: '/analytics/room-utilization' },
+                { name: 'Faculty Workload', endpoint: '/analytics/faculty-workload' },
+                { name: 'Overview', endpoint: '/analytics/overview' },
+                { name: 'Conflicts', endpoint: '/analytics/conflicts' }
+            ];
+
+            let results = '<h3>Test Results:</h3>';
+            for (const test of tests) {
+                const result = await apiCall(test.endpoint);
+                const status = result.success ? '<span class="success">✅</span>' : '<span class="error">❌</span>';
+                results += `<div>${status} ${test.name}: ${result.success ? 'OK' : result.error}</div>`;
+            }
+            el.innerHTML = results;
+        }
+
+        async function testUsers() {
+            const result = await apiCall('/users');
+            displayResult('users-result', result);
+        }
+
+        async function testFaculty() {
+            const result = await apiCall('/users?role=faculty');
+            displayResult('users-result', result);
+        }
+
+        async function testStudents() {
+            const result = await apiCall('/users?role=student');
+            displayResult('users-result', result);
+        }
+
+        async function testCourses() {
+            const result = await apiCall('/courses');
+            displayResult('courses-result', result);
+        }
+
+        async function testAddCourse() {
+            const testCourse = {
+                id: 'TEST101',
+                name: 'Test Course',
+                credits: 3,
+                department: 'Testing',
+                instructor_id: 'faculty1',
+                capacity: 30,
+                duration: 60,
+                frequency: '2x/week',
+                color: '#FF5722'
+            };
+            const result = await apiCall('/courses', 'POST', testCourse);
+            displayResult('courses-result', result);
+        }
+
+        async function testRooms() {
+            const result = await apiCall('/rooms');
+            displayResult('rooms-result', result);
+        }
+
+        async function testTimetable() {
+            const result = await apiCall('/timetable');
+            displayResult('timetable-result', result);
+        }
+
+        async function testStudentTimetable() {
+            const result = await apiCall('/timetable?student_id=student1');
+            displayResult('timetable-result', result);
+        }
+
+        async function testSwapRequests() {
+            const result = await apiCall('/swap-requests');
+            displayResult('swap-result', result);
+        }
+
+        async function testCreateSwap() {
+            const testSwap = {
+                requester_id: 'student1',
+                original_slot_id: 'T1',
+                requested_slot_id: 'T6',
+                reason: 'API Test - Time preference'
+            };
+            const result = await apiCall('/swap-requests', 'POST', testSwap);
+            displayResult('swap-result', result);
+        }
+
+        async function testRoomUtilization() {
+            const result = await apiCall('/analytics/room-utilization');
+            displayResult('analytics-result', result);
+        }
+
+        async function testFacultyWorkload() {
+            const result = await apiCall('/analytics/faculty-workload');
+            displayResult('analytics-result', result);
+        }
+
+        async function testOverview() {
+            const result = await apiCall('/analytics/overview');
+            displayResult('analytics-result', result);
+        }
+
+        async function testConflicts() {
+            const result = await apiCall('/analytics/conflicts');
+            displayResult('analytics-result', result);
+        }
+
+        // Auto-test on load
+        window.addEventListener('load', () => {
+            testConnection();
+        });
+    </script>
+</body>
+</html>
